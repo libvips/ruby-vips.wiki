@@ -56,6 +56,22 @@ im.write 'constant_blue.jpg'
 
 ### Gamma
 
+To change image gamma you might try something like:
+
+```ruby
+im = im.pow(0.5).lin(255 / 255 ** 0.5, 0)
+```
+
+Though that'll be a bit slow (it'll call pow() three times for each pixel),it'd be much faster to make a lookup table see [Basic concepts](https://github.com/jcupitt/ruby-vips/wiki/Basic-concepts), run the pow() on that, then map the image through the table:
+
+```ruby
+lut = Image.identity(1)
+lut = lut.pow(0.5).lin(255 /255 ** 0.5, 0)
+im = im.maplut(lut)
+```
+
+Finally:
+
 ```ruby
 #!/usr/bin/ruby
 
