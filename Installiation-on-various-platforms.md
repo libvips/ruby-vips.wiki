@@ -1,0 +1,1 @@
+# Installiation on various platforms
