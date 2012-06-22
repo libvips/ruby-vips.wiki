@@ -1,6 +1,14 @@
 # Examples
 
 ### Color given jpg file to green (this is my favourite example).
+
+You never iterate yourself through pixels one by one, it'd be much too slow.
+
+Instead, imagine images are huge arrays of numbers and you have a
+library which can efficiently apply operations to those large
+matrices. Imagine what calculation the thing you want to do might
+correspond to, and just type it.
+
 For example, to set the red and blue channels to zero and just leave a green image you might multiply r and b by zero and g by 1. A handy vips operation for this is "lin", meaning "linear transform").
 
 ```ruby
