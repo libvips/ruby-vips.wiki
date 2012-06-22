@@ -96,5 +96,5 @@ gamma = 0.8
 lut = lut.pow(gamma).lin(255 / 255 ** gamma, 0).clip2fmt(:UCHAR)
 im = im.maplut lut 
 
-im.write 'x.jpg' 
+im.write 'output.jpg' 
 ```
