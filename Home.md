@@ -3,3 +3,5 @@
 [Examples](https://github.com/jcupitt/ruby-vips/wiki/Examples)
 
 [Basic concepts](https://github.com/jcupitt/ruby-vips/wiki/Basic-concepts)
+
+[TODO](https://github.com/jcupitt/ruby-vips/wiki/TODO)
