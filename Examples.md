@@ -31,7 +31,7 @@ require 'vips'
 include VIPS
 
 im = Image.new 'mypic.jpg'
-im = im.lin [0, 0, 0], [0, 255, 0]
+im = im.lin [0, 1, 0], [0, 0, 0]
 
 im.write 'output.jpg'
 ```
