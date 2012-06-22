@@ -15,10 +15,6 @@ cd glib-2.21.6/
 ./configure
 make
 make install
-
-echo "/usr/local/lib/" >> /etc/ld.so.conf.d/glib2-i386.conf
-
-/sbin/ldconfig
 ```
 
 And finally
