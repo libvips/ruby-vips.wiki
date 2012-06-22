@@ -37,7 +37,8 @@ im.write 'output.jpg'
 ```
 
 ### Constant image
-To make a constant image (where all pixels have the same constant value), make a 1x1 pixel zero image with Image::black, add some amount to it with .lin(), and expand it up to the size you need with .embed().
+
+To make a constant image (where all pixels have the same constant value), make a 1x1 pixel zero image with Image::black, add some amount to it with .lin(), and expand it up to the size you need with .embed(). 
 
 ```ruby
 #!/usr/bin/ruby
@@ -48,9 +49,16 @@ include VIPS
 
 im = Image.black 1, 1, 1
 im = im.lin [0, 0, 0], [0, 0, 255]
-
 im = im.embed :extend, 0, 0, 400, 400
+im.write 'constant_blue.jpg'
+```
 
+You can speed this up a slightly. lin() makes a floating-point image (since the parameters can be floats), and jpeg-save is automatically casting this back down to 8-bits before writing. If you cast to 8 bits yourself before expanding the image, you can avoid a lot of upcasting and downcasting. 
+
+```ruby
+im = Image.black 1, 1, 1
+im = im.lin([0, 0, 0], [0, 0, 255]).clip2fmt(:UCHAR)
+im = im.embed :extend, 0, 0, 400, 400
 im.write 'constant_blue.jpg'
 ```
 
