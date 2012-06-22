@@ -28,6 +28,12 @@ cd vips-7.28.8
 
 ### ruby-vips gem
 
+```bash
+gem install ruby-vips
+```
+
+### Possible problems
+
 Following EXPORT is needed if you will have problems like described here: https://github.com/jcupitt/libvips/issues/20
 
 ```bash
@@ -36,14 +42,18 @@ Following EXPORT is needed if you will have problems like described here: https:
 [stanislaw@onapp ~]$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
 # or for constant use
 [stanislaw@onapp ~]$ echo "export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig" >> ~/.bash_profile
-
-echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
-
-/sbin/ldconfig
 ```
 
-And finally
+If you will see:
+
+```ruby
+1.9.3-p194 :001 > require 'vips'
+LoadError: libvips.so.32: cannot open shared object file: No such file or directory
+```
+
+Do this:
 
 ```bash
-gem install ruby-vips
+[stanislaw@onapp ~]$ echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
+[stanislaw@onapp ~]$ /sbin/ldconfig
 ```
