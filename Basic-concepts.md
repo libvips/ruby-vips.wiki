@@ -3,8 +3,7 @@
 ## Lookup tables
 It's just an array you use to pre-calculate results.
 
-For an 8-bit image, there are only 256 possible values for pixels. You
-don't need to calculate pow() for every pixel, just calculate pow()
+For an 8-bit image, there are only 256 possible values for pixels. For example, don't need to calculate pow() for every pixel, just calculate pow()
 for the values 0 - 255, then when you process the image just look up
 the correct result in the table rather than calculating it each time.
 
