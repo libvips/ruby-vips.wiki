@@ -70,11 +70,11 @@ To change image gamma you might try something like:
 im = im.pow(0.5).lin(255 / 255 ** 0.5, 0)
 ```
 
-Though that'll be a bit slow (it'll call pow() three times for each pixel),it'd be much faster to make a _lookup table_ (see [Basic concepts](https://github.com/jcupitt/ruby-vips/wiki/Basic-concepts)), run the pow() on that, then map the image through the table:
+Though that'll be a bit slow (it'll call pow() three times for each pixel), it'd be much faster to make a _lookup table_ (see [Basic concepts](https://github.com/jcupitt/ruby-vips/wiki/Basic-concepts)), run the pow() on that, then map the image through the table:
 
 ```ruby
 lut = Image.identity(1)
-lut = lut.pow(0.5).lin(255 /255 ** 0.5, 0)
+lut = lut.pow(0.5).lin(255 / 255 ** 0.5, 0)
 im = im.maplut(lut)
 ```
 
@@ -93,7 +93,7 @@ lut = Image.identity 1
 
 gamma = 0.8
 
-lut = lut.pow(gamma).lin(255 /255 ** gamma, 0)
+lut = lut.pow(gamma).lin(255 / 255 ** gamma, 0).clip2fmt(:UCHAR)
 im = im.maplut lut 
 
 im.write 'x.jpg' 
