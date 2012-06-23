@@ -39,9 +39,9 @@ Following EXPORT is needed if you will have problems like described here: https:
 ```bash
 # https://www.jiscmail.ac.uk/cgi-bin/webadmin?A2=VIPSIP;db1e4401.0706
 # To run 'gem install vips' once
-[stanislaw@onapp ~]$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
 # or for constant use
-[stanislaw@onapp ~]$ echo "export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig" >> ~/.bash_profile
+$ echo "export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig" >> ~/.bash_profile
 ```
 
 If you will see:
@@ -54,6 +54,6 @@ LoadError: libvips.so.32: cannot open shared object file: No such file or direct
 Do this:
 
 ```bash
-[stanislaw@onapp ~]$ echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
-[stanislaw@onapp ~]$ /sbin/ldconfig
+$ echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
+$ /sbin/ldconfig
 ```
