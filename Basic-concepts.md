@@ -14,9 +14,9 @@ Not all operations need random access to their source pixels. For example, thumb
 a = Image.png filename, :sequential => true
 ```
 
-libvips opens this image it will not decompress to a temporary buffer but, instead, stream pixels from the png decompressor directly through the operation. This saves first writing and then reading back the temporary area.
+When libvips opens this image it will not decompress to a temporary buffer but, instead, stream pixels from the png decompressor directly through the operation. This saves first writing and then reading back the temporary area.
 
-See the longer [discussion on the libvips blog](http://libvips.blogspot.co.uk/2012/02/sequential-mode-read.html) for more details and benchmarks.
+See the longer [discussion on the libvips blog](http://libvips.blogspot.co.uk/2012/02/sequential-mode-read.html) for details and benchmarks.
 
 ## Lookup tables
 
