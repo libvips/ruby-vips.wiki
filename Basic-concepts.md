@@ -1,5 +1,8 @@
 # Basic concepts
 
+## Sequential mode read
+...
+
 ## Lookup tables
 It's just an array you use to pre-calculate results.
 
