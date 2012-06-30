@@ -53,3 +53,7 @@ im = im.maplut(lut)
 
 loops over the large image looking up every pixel value in lut and
 replacing it with the pre-calculated result.
+
+## How libvips opens a file
+
+See http://libvips.blogspot.co.uk/2012/06/how-libvips-opens-file.html.
