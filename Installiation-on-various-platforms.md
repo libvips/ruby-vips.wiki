@@ -57,3 +57,6 @@ Do this:
 $ echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
 $ /sbin/ldconfig
 ```
+## Gentoo
+
+If you are trying to compile the latest vips source from official site, see "Possible problems" section from instructions for CentOS 5.5.
