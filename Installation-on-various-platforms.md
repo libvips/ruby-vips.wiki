@@ -1,8 +1,9 @@
-# Installiation on various platforms
+# Installation on various platforms
 
 ## CentOS 5.5
 
 ### libvips
+
 Note: The biggest problem of installing latest vips on CentOS5 is that it depends on glib2 of much higher versions than available in CentOS5 repo. Recently John added support for CentOS5 - he took off libvips dependency on higher versions of glib2 - now libvips can be installed without need to upgrade glib2, using just repo's 2.12.3 version. 
 
 If you are trying to compile <7.28.8 version, you additionally need to upgrade glib2 to this version -  2.21.6 - I couldn't manage to compile libvips using following glib versions: 2.16, 2.17, 2.32, I advice you version that worked for me (see compilation steps right below)
@@ -57,6 +58,7 @@ Do this:
 $ echo "/usr/local/lib/" >> /etc/ld.so.conf.d/local.conf
 $ /sbin/ldconfig
 ```
+
 ## Gentoo
 
 If you are trying to compile the latest vips source from official site, see "Possible problems" section from instructions for CentOS 5.5.
