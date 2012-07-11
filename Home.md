@@ -1,4 +1,4 @@
-[Installiation on various platforms](https://github.com/jcupitt/ruby-vips/wiki/Installation-on-various-platforms)
+[Installation on various platforms](https://github.com/jcupitt/ruby-vips/wiki/Installation-on-various-platforms)
 
 [Examples](https://github.com/jcupitt/ruby-vips/wiki/Examples)
 
