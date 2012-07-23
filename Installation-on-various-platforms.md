@@ -3,7 +3,7 @@
 ## Common for all systems
 
 ### libvips
-libvips relies on ```pkg-config```, so it likes to be aware of every possible pkg-config path you have. Unfortunately, $PKG_CONFIG_PATH variable has almost never been seen to be set automatically on a bunch of Linux systems and Mac OS X. Workaround here is to add the following line into ```$/.bash_profile```:
+libvips relies on ```pkg-config```, so it likes to be aware of every possible pkg-config path you have. Unfortunately, ```$PKG_CONFIG_PATH``` variable has almost never been seen to be set automatically on a bunch of Linux systems and Mac OS X. Workaround here is to add the following line into ```$/.bash_profile```:
 
 ```
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig:/usr/X11/lib/pkgconfig
