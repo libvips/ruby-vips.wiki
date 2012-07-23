@@ -1,5 +1,47 @@
 # Installation on various platforms
 
+## Common for all systems
+
+### libvips
+libvips relies on ```pkg-config```, so it likes to be aware of every possible pkg-config path you have. Unfortunately, $PKG_CONFIG_PATH variable has almost never been seen to be set automatically on a bunch of Linux systems and Mac OS X. Workaround here is to add the following line into ```$/.bash_profile```:
+
+```
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig:/usr/X11/lib/pkgconfig
+```
+
+This hack works perfect, though any solutions from more sysadmin-skilled people would be appreciated.
+
+## Mac OS X Lion
+
+### libvips - brew vs macports vs native OS X distributed packages.
+ 
+The key problem when compiling the latest libvips on Mac OS X is that it very often doesn't pick up the right packages you need for build, especially native OS X packages. For example libvips ```./configure``` finishes with PNG support disabled and attempt to ```brew install libpng``` gives the following output:
+
+```
+$ brew install libpng
+Error: No available formula for libpng
+Apple distributes libpng with OS X, you can find it in /usr/X11/lib.
+However not all build scripts look here, so you may need to call ENV.x11
+in your formula's install function.
+```
+
+Possible solution for libpng in this case: download official libpng .dmg package, and then continue configuring vips with png support enabled.
+
+Here is the list of packages which are known to cause problems:
+
+* ```libpng``` - might resolved by installing libpng .dmg package from official site.
+* ```gettext``` - libvips can somehow do not recognize gettext brew installation. So the following addition to libvips configuration may be needed:
+
+```
+LDFLAGS=-L/usr/local/Cellar/gettext/0.18.1.1/lib CPPFLAGS=-I/usr/local/Cellar/gettext/0.18.1.1/include ./configure
+```
+
+* ```pangoft2``` - freetype, fontconfig should be installed and recognized. ```/usr/X11/lib/pkgconfig``` should be included into ```$PKG_CONFIG_PATH``` see ('Common for all systems section').
+
+* Strange ```Segmentation fault [BUG]```, two similar reports on https://github.com/jcupitt/ruby-vips/issues/17 - disappeared after switching to ```brew``` (almost completely, ~10 macports core packages were left: like perl5, libtool, libffi, zlib).
+
+History of resolving these or similar problems can be found among the closed issues on ruby-vips tracker.
+
 ## CentOS 5.5
 
 ### libvips
