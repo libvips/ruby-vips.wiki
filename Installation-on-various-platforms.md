@@ -15,7 +15,7 @@ This hack works perfect, though any solutions from more sysadmin-skilled people 
 
 ### libvips - brew vs macports vs native OS X distributed packages.
  
-The key problem when compiling the latest libvips on Mac OS X is that it very often doesn't pick up the right packages you need for build, especially native OS X packages. For example libvips ```./configure``` finishes with PNG support disabled and attempt to ```brew install libpng``` gives the following output:
+The key problem when compiling the latest libvips on Mac OS X is that it very often doesn't pick up the right packages you need for build, especially native OS X packages. For example, libvips ```./configure``` finishes with PNG support disabled and attempt to ```brew install libpng``` gives the following output:
 
 ```
 $ brew install libpng
@@ -29,7 +29,7 @@ Possible solution for libpng in this case: download official libpng .dmg package
 
 Here is the list of packages which are known to cause problems:
 
-* ```libpng``` - might resolved by installing libpng .dmg package from official site.
+* ```libpng``` - can be resolved by installing libpng .dmg package from official site.
 * ```gettext``` - libvips can somehow do not recognize gettext brew installation. So the following addition to libvips configuration may be needed:
 
 ```
