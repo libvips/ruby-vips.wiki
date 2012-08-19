@@ -40,7 +40,7 @@ LDFLAGS=-L/usr/local/Cellar/gettext/0.18.1.1/lib CPPFLAGS=-I/usr/local/Cellar/ge
 
 * Strange ```Segmentation fault [BUG]```, two similar reports on https://github.com/jcupitt/ruby-vips/issues/17 - disappeared after switching to ```brew``` (almost completely, ~10 macports core packages were left: like perl5, libtool, libffi, zlib).
 
-History of resolving these or similar problems can be found among the closed issues on ruby-vips tracker.
+History of resolving these or similar problems can be found among the closed issues on ruby-vips tracker: [#24](https://github.com/jcupitt/ruby-vips/issues/24#issuecomment-7856458) and others.
 
 ## CentOS 5.5
 
