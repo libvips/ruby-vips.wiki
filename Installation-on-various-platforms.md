@@ -11,6 +11,13 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig:/usr/X11/lib/
 
 This hack works perfect, though any solutions from more sysadmin-skilled people would be appreciated.
 
+If you have some alternative paths for pkg_config of libvips or its dependencies, the following commands are your friends:
+
+```
+pkg-config --list-all |grep -i vips
+pkg-config --libs vips
+```
+
 ## Mac OS X Lion
 
 ### libvips - brew vs macports vs native OS X distributed packages.
