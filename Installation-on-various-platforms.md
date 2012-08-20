@@ -55,7 +55,7 @@ $ PKG_CONFIG_PATH=/usr/local/Library/Homebrew/pkgconfig:/opt/X11/lib/pkgconfig p
 -L/opt/X11/lib -L/usr/local/Cellar/vips/7.30.0/lib -L/usr/local/Cellar/libtiff/4.0.2/lib -L/usr/local/Cellar/glib/2.32.4/lib -L/usr/local/Cellar/gettext/0.18.1.1/lib -L/usr/local/Cellar/pango/1.30.1/lib -L/usr/local/Cellar/fftw/3.3.2/lib -L/usr/local/Cellar/little-cms/1.19/lib -L/usr/local/Cellar/openexr/1.7.0/lib -L/usr/local/Cellar/ilmbase/1.0.2/lib -L/usr/local/Cellar/cfitsio/3.310/lib -L/usr/local/Cellar/libexif/0.6.21/lib -lvips -ljpeg -lstdc++ -lgmodule-2.0 -lxml2 -lgthread-2.0 -lfftw3 -lm -llcms -lIlmImf -lz -lImath -lHalf -lIex -lIlmThread -lcfitsio -lpangoft2-1.0 -ltiff -lpng15 -lexif -lpango-1.0 -lfreetype -lfontconfig -lgobject-2.0 -lglib-2.0 -lintl
 ```
 
-* ```libpng``` - can be resolved by installing libpng .dmg package from official site.
+* ```libpng``` - can be resolved by installing libpng .dmg package from official site or by resolving proper ```$PKG_CONFIG_PATH```.
 * ```gettext``` - libvips can somehow do not recognize gettext brew installation. So the following addition to libvips configuration may be needed:
 
 ```
