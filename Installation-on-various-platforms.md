@@ -45,6 +45,8 @@ rm -rf ~/vips
 
 i.e. no uninstalling to do.
 
+See also: https://github.com/jcupitt/libvips/wiki/Install-to-private-prefix
+
 ## Mac OS X Lion
 
 ### libvips - brew vs macports vs native OS X distributed packages.
