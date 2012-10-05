@@ -18,7 +18,7 @@ pkg-config --list-all |grep -i vips
 pkg-config --libs vips
 ```
 
-#### Installing to a custom directory for experimental use (install/uninstall easily)
+#### Installing libvips to a custom directory for experimental use (install/uninstall easily)
 
 Install to a prefix in your home directory, like this:
 
