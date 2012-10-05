@@ -43,7 +43,7 @@ Then if you ever want wipe it and try again:
 rm -rf ~/vips
 ```
 
-no uninstalling to do.
+i.e. no uninstalling to do.
 
 ## Mac OS X Lion
 
