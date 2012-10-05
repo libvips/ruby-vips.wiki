@@ -18,6 +18,33 @@ pkg-config --list-all |grep -i vips
 pkg-config --libs vips
 ```
 
+#### Installing to a custom directory for experimental use (install/uninstall easily)
+
+Install to a prefix in your home directory, like this:
+
+```
+./configure --prefix=/home/john/vips
+make 
+make install
+```
+
+Set these environment variables in your .bashrc:
+
+```
+export VIPSHOME=/home/john/vips
+export PATH=$VIPSHOME/bin:$PATH
+export LD_LIBRARY_PATH=$VIPSHOME/lib:$LD_LIBRARY_PATH
+export PKG_CONFIG_PATH=$VIPSHOME/lib/pkgconfig:$PKG_CONFIG_PATH
+```
+
+Then if you ever want wipe it and try again:
+
+```
+rm -rf ~/vips
+```
+
+no uninstalling to do.
+
 ## Mac OS X Lion
 
 ### libvips - brew vs macports vs native OS X distributed packages.
