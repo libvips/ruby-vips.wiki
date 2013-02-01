@@ -148,14 +148,14 @@ end
 xyz = cielab.lab_to_xyz()
 
 # convert rgb to lms
-lms = xyz.recomb([[17.8824,43.5161,4.11935],
-                  [3.45565,27.1554,3.86714],
-                  [0.0299566,0.184309,1.46709]])                    
+lms = xyz.recomb([[17.8824, 43.5161, 4.11935],
+                  [3.45565, 27.1554, 3.86714],
+                  [0.0299566, 0.184309, 1.46709]])                    
 
 # through the Deuteranope matrix
 deut = lms.recomb([[1, 0, 0],
-                    [0.494207, 0, 1.24827],
-                    [0, 0, 1]])
+                   [0.494207, 0, 1.24827],
+                   [0, 0, 1]])
 
 # back to xyz (this is the inverse of the lms matrix above)
 xyz = deut.recomb([[0.0809444479, -0.130504409, 0.116721066],
