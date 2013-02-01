@@ -98,3 +98,72 @@ im = im.maplut lut
 
 im.write 'output.jpg' 
 ```
+
+### Daltonize
+
+Implementation of the [daltonize](http://www.daltonize.org/) algorithm for correcting images for colour-blind people.
+
+```ruby
+#!/usr/bin/ruby
+
+# daltonize.rb - example implementation of the daltonize algorithm using ruby-vips
+# 
+# This example only implements Deuternope, but can easily be adapted to include Protanope and Tritanope
+#
+# Usage: ruby daltonize.rb <source.jpeg> <output.jpeg>
+#
+# requires: ruby-vips
+#
+# credits:
+#   Written by John Cupitt - the maintainer of ruby-vips library
+#   Yoav Aner - applied small fixes and tweaks
+#
+# Resources and other implementations:
+#   javascript - http://www.daltonize.org/search/label/Javascript
+#   python - http://moinmo.in/AccessibleMoin?action=AttachFile&do=view&target=daltonize.py
+#   Daltonize.org - http://www.daltonize.org/
+#   
+#   "Analysis of Color Blindness" by Onur Fidaner, Poliang Lin and Nevran Ozguven.
+#   http://scien.stanford.edu/class/psych221/projects/05/ofidaner/project_report.pdf
+#           
+#   "Digital Video Colourmaps for Checking the Legibility of Displays by Dichromats" by Françoise Viénot,
+#   Hans Brettel and John D. Mollon
+#   http://vision.psychol.cam.ac.uk/jdmollon/papers/colourmaps.pdf
+
+require 'rubygems'
+require 'vips'
+
+im = VIPS::Image.jpeg(ARGV[0], :sequential => true)
+
+begin
+    # import to CIELAB with lcms
+    # if there's no profile there, we'll fall back to the thing below
+    cielab = im.icc_import_embedded(:relative)
+rescue VIPS::Error
+    # nope .. use the built-in converter instead
+    cielab = im.srgb_to_xyz().xyz_to_lab()
+end
+
+# turn to XYZ, a linear light space
+xyz = cielab.lab_to_xyz()
+
+# convert rgb to lms
+lms = xyz.recomb([[17.8824,43.5161,4.11935],
+                  [3.45565,27.1554,3.86714],
+                  [0.0299566,0.184309,1.46709]])                    
+
+# through the Deuteranope matrix
+deut = lms.recomb([[1, 0, 0],
+                    [0.494207, 0, 1.24827],
+                    [0, 0, 1]])
+
+# back to xyz (this is the inverse of the lms matrix above)
+xyz = deut.recomb([[0.0809444479, -0.130504409, 0.116721066],
+                   [-0.0102485335, 0.0540193266, -0.113614708],
+                   [-0.000365296938, -0.00412161469, 0.693511405]])
+
+# .. and export to sRGB for saving
+rgb = xyz.xyz_to_srgb()
+
+rgb.write(ARGV[1])
+```
