@@ -133,37 +133,57 @@ Implementation of the [daltonize](http://www.daltonize.org/) algorithm for corre
 require 'rubygems'
 require 'vips'
 
-im = VIPS::Image.jpeg(ARGV[0], :sequential => true)
+im = VIPS::Image.new(ARGV[0])
+
+# remove any alpha channel before processing
+alpha = nil
+if im.bands == 4
+    alpha = im.extract_band(3)
+    im = im.extract_band(0, 3)
+end
 
 begin
     # import to CIELAB with lcms
     # if there's no profile there, we'll fall back to the thing below
-    cielab = im.icc_import_embedded(:relative)
+    lab = im.icc_import_embedded(:relative)
+    xyz = lab.lab_to_xyz()
 rescue VIPS::Error
     # nope .. use the built-in converter instead
-    cielab = im.srgb_to_xyz().xyz_to_lab()
+    xyz = im.srgb_to_xyz()
 end
 
-# turn to XYZ, a linear light space
-xyz = cielab.lab_to_xyz()
-
-# convert rgb to lms
-lms = xyz.recomb([[17.8824, 43.5161, 4.11935],
-                  [3.45565, 27.1554, 3.86714],
-                  [0.0299566, 0.184309, 1.46709]])                    
+# and now to bradford cone space (a variant of LMS)
+brad = xyz.recomb([[0.8951,  0.2664, -0.1614],
+                   [-0.7502,  1.7135,  0.0367],
+                   [0.0389, -0.0685,  1.0296]])
 
 # through the Deuteranope matrix
-deut = lms.recomb([[1, 0, 0],
-                   [0.494207, 0, 1.24827],
-                   [0, 0, 1]])
+# we need rows to sum to 1 in Bradford space --- the matrix in the original
+# Python code sums to 1.742
+deut = brad.recomb([[1, 0, 0],
+                    [0.7, 0, 0.3],
+                    [0, 0, 1]])
 
-# back to xyz (this is the inverse of the lms matrix above)
-xyz = deut.recomb([[0.0809444479, -0.130504409, 0.116721066],
-                   [-0.0102485335, 0.0540193266, -0.113614708],
-                   [-0.000365296938, -0.00412161469, 0.693511405]])
+# back to xyz (this is the inverse of the brad matrix above)
+xyz = deut.recomb([[0.987, -0.147, 0.16],
+                   [0.432, 0.5184, 0.0493],
+                   [-0.0085, 0.04, 0.968]])
 
-# .. and export to sRGB for saving
+# .. and back to sRGB 
 rgb = xyz.xyz_to_srgb()
 
-rgb.write(ARGV[1])
+# so this is the colour error 
+err = im - rgb
+
+# add the error back to other channels to make a compensated image
+im = im + err.recomb([[0, 0, 0],
+                      [0.7, 1, 0],
+                      [0.7, 0, 1]])
+
+# reattach any alpha we saved above
+if alpha
+    im = im.bandjoin(alpha)
+end
+
+im.write(ARGV[1])
 ```
