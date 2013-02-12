@@ -182,7 +182,7 @@ im = im + err.recomb([[0, 0, 0],
 
 # reattach any alpha we saved above
 if alpha
-    im = im.bandjoin(alpha)
+    im = im.bandjoin(alpha.clip2fmt(im.band_fmt))
 end
 
 im.write(ARGV[1])
