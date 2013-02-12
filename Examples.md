@@ -48,7 +48,7 @@ require 'vips'
 include VIPS
 
 im = Image.black 1, 1, 1
-im = im.lin [0, 0, 1], [0, 0, 0]
+im = im.lin [0, 0, 255], [0, 0, 0]
 im = im.embed :extend, 0, 0, 400, 400
 im.write 'constant_blue.jpg'
 ```
@@ -57,7 +57,7 @@ You can speed this up a slightly. lin() makes a floating-point image (since the 
 
 ```ruby
 im = Image.black 1, 1, 1
-im = im.lin([0, 0, 1], [0, 0, 0]).clip2fmt(:UCHAR)
+im = im.lin([0, 0, 255], [0, 0, 0]).clip2fmt(:UCHAR)
 im = im.embed :extend, 0, 0, 400, 400
 im.write 'constant_blue.jpg'
 ```
