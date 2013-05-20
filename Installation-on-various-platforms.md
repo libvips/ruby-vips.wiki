@@ -47,55 +47,55 @@ i.e. no uninstalling to do.
 
 See also: https://github.com/jcupitt/libvips/wiki/Install-to-private-prefix
 
-## Mac OS X Lion
+## Mac OS X Mountain Lion
 
-### libvips - brew vs macports vs native OS X distributed packages.
- 
-The key problem when compiling the latest libvips on Mac OS X is that it very often doesn't pick up the right packages you need for build, especially native OS X packages. For example, libvips ```./configure``` finishes with PNG support disabled and attempt to ```brew install libpng``` gives the following output:
+Homebrew is the simplest way to install libvips. The ruby-vips README has notes on this.
 
-```
-$ brew install libpng
-Error: No available formula for libpng
-Apple distributes libpng with OS X, you can find it in /usr/X11/lib.
-However not all build scripts look here, so you may need to call ENV.x11
-in your formula's install function.
+```bash
+$ brew tap homebrew/science
+$ brew install vips
 ```
 
-Possible solution for libpng in this case: download official libpng .dmg package, and then continue configuring vips with png support enabled.
+This will give you a very bare-bones vips, missing things like imagemagick
+loading, openslide support, FFTs, and so on. To get a list of all the optional
+dependencies, try:
 
-Here is the list of packages which are known to cause problems:
-
-* ```libxml2``` and ```freetype2```
-
-```
-$ pkg-config --libs vips
-Package libxml-2.0 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libxml-2.0.pc'
-to the PKG_CONFIG_PATH environment variable
-Package 'libxml-2.0', required by 'vips-7.30', not found
-
-$ PKG_CONFIG_PATH=/usr/local/Library/Homebrew/pkgconfig pkg-config --libs vips
-Package freetype2 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `freetype2.pc'
-to the PKG_CONFIG_PATH environment variable
-Package 'freetype2', required by 'Pango FT2 and Pango Fc', not found
-
-$ PKG_CONFIG_PATH=/usr/local/Library/Homebrew/pkgconfig:/opt/X11/lib/pkgconfig pkg-config --libs vips
--L/opt/X11/lib -L/usr/local/Cellar/vips/7.30.0/lib -L/usr/local/Cellar/libtiff/4.0.2/lib -L/usr/local/Cellar/glib/2.32.4/lib -L/usr/local/Cellar/gettext/0.18.1.1/lib -L/usr/local/Cellar/pango/1.30.1/lib -L/usr/local/Cellar/fftw/3.3.2/lib -L/usr/local/Cellar/little-cms/1.19/lib -L/usr/local/Cellar/openexr/1.7.0/lib -L/usr/local/Cellar/ilmbase/1.0.2/lib -L/usr/local/Cellar/cfitsio/3.310/lib -L/usr/local/Cellar/libexif/0.6.21/lib -lvips -ljpeg -lstdc++ -lgmodule-2.0 -lxml2 -lgthread-2.0 -lfftw3 -lm -llcms -lIlmImf -lz -lImath -lHalf -lIex -lIlmThread -lcfitsio -lpangoft2-1.0 -ltiff -lpng15 -lexif -lpango-1.0 -lfreetype -lfontconfig -lgobject-2.0 -lglib-2.0 -lintl
+```bash
+$ brew info vips
 ```
 
-* ```libpng``` - can be resolved by installing libpng .dmg package from official site or by resolving proper ```$PKG_CONFIG_PATH```.
-* ```gettext``` - libvips can somehow do not recognize gettext brew installation. So the following addition to libvips configuration may be needed:
+For a full-fat version, try:
 
+```bash
+$ brew install vips --with-cfitsio --with-fftw --with-imagemagick \
+    --with-libexif --with-liboil --with-libtiff --with-little-cms \
+    --with-openexr --with-openslide --with-pango
 ```
-LDFLAGS=-L/usr/local/Cellar/gettext/0.18.1.1/lib CPPFLAGS=-I/usr/local/Cellar/gettext/0.18.1.1/include ./configure
+
+If you want to build things outside homebrew which depend on vips,
+such as ruby-vips, your pkg-config will need to be working. You
+need to point pkg-config at the homebrew area, and, additionally, at
+homebrew's libxml2 area:
+
+In your .profile, add something like:
+
+```bash
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/local/opt/libxml2/lib/pkgconfig
 ```
 
-* ```pangoft2``` - freetype, fontconfig should be installed and recognized. ```/usr/X11/lib/pkgconfig``` should be included into ```$PKG_CONFIG_PATH``` see ('Common for all systems section').
+To verify that your vips install is correct and working, try:
 
-* Strange ```Segmentation fault [BUG]```, two similar reports on https://github.com/jcupitt/ruby-vips/issues/17 - disappeared after switching to ```brew``` (almost completely, ~10 macports core packages were left: like perl5, libtool, libffi, zlib).
+```bash
+$ vips --version
+vips-7.32.1-Mon May 20 10:01:38 BST 2013
+```
 
-History of resolving these or similar problems can be found among the closed issues on ruby-vips tracker: [#24](https://github.com/jcupitt/ruby-vips/issues/24#issuecomment-7856458) and others.
+To verify that your pkg-config is working correctly with vips, try:
+
+```bash
+$ pkg-config vips --libs
+-L/usr/local/Cellar/vips/7.32.1/lib ... a lot of stuff
+```
 
 ## CentOS 5.5
 
