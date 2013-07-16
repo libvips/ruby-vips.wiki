@@ -187,3 +187,48 @@ end
 
 im.write(ARGV[1])
 ```
+
+### Watermarking
+
+http://libvips.blogspot.co.uk/2013/07/watermarking-with-ruby-vips.html
+
+```ruby
+#!/usr/bin/ruby
+
+require 'rubygems'
+require 'vips'
+
+im = VIPS::Image.new(ARGV[0])
+
+# first, make the watermark stencil
+#
+# we render the user's text into a 500-pixel wide block, fade it a bit,  
+# add a large border, and replicate so as to cover the whole of the image we 
+# are watermarking
+
+# 500 pixels wide, 12-point text at 300 dpi
+stencil = VIPS::Image.text(ARGV[2], "Sans 12", 500, 1, 300)
+
+# text is 0 - 255 ... we want a fairly faint watermark, so scale it down
+# .lin() makes a float image, clip back to uchar for speed
+stencil = stencil.lin(0.3, 0).clip2fmt(:uchar)
+
+# add a 100-pixel border of black pixels
+stencil = stencil.embed(:black, 100, 100, 
+    stencil.x_size() + 200, stencil.y_size() + 200)
+
+# copy-paste across and down to make an image more than big enough to cover 
+# the whole of im, then cut out exactly the bit we need
+stencil = stencil.replicate(1 + im.x_size() / stencil.x_size(),
+    1 + im.y_size() / stencil.y_size())
+stencil = stencil.extract_area(0, 0, im.x_size(), im.y_size())
+
+# make a background image ... a plain red colour
+background = VIPS::Image.black(1, 1, 3).lin([1,1,1], [255,0,0]).clip2fmt(:uchar)
+background = background.embed(:extend, 0, 0, im.x_size(), im.y_size())
+
+# blend the background into the image with the stencil
+im = stencil.blend(background, im)
+
+im.write(ARGV[1])
+```
