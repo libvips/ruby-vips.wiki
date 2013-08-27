@@ -8,4 +8,4 @@
 
 This is most commonly a result of a mismatched version of ruby vips and libvips. It is recommended to remove both, and reinstall. Generally speaking, this is a result of upgrading rubyvips without upgrading libvips and/or its dependencies.
 
-Originally discussed: #44
+Originally discussed: [#44](https://github.com/jcupitt/ruby-vips/issues/44)
