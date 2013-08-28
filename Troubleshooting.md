@@ -1,6 +1,6 @@
-# Reading Exif data throws an error
+## Reading Exif data throws an error
 
-## Example Code
+### Example Code
 
 ```ruby
 img = VIPS::Image.new("img.jpg")
