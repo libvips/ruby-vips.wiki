@@ -1,6 +1,6 @@
 # Examples
 
-### Color given jpg file to green (this is my favourite example).
+### Color given jpg file to green
 
 You never iterate yourself through pixels one by one, it'd be much too slow.
 
