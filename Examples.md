@@ -224,7 +224,8 @@ stencil = stencil.replicate(1 + im.x_size() / stencil.x_size(),
 stencil = stencil.extract_area(0, 0, im.x_size(), im.y_size())
 
 # make a background image ... a plain red colour
-background = VIPS::Image.black(1, 1, 4).lin([1,1,1,1], [255,0,0,1]).clip2fmt(:uchar)
+background = VIPS::Image.black(1, 1, 4).lin([1,1,1,1], [255,0,0,1])
+background = background.clip2fmt(:uchar)
 background = background.embed(:extend, 0, 0, im.x_size(), im.y_size())
 
 # blend the background into the image with the stencil
