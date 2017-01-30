@@ -139,7 +139,7 @@ im = VIPS::Image.new(ARGV[0])
 alpha = nil
 if im.bands == 4
     alpha = im.extract_band(3)
-    im = im.extract_band(0, 3)
+    im = im.extract_band(0, n: 3)
 end
 
 begin
