@@ -33,7 +33,7 @@ include VIPS
 im = Image.new 'mypic.jpg'
 im = im.lin [0, 1, 0], [0, 0, 0]
 
-im.write 'output.jpg'
+im.write_to_file 'output.jpg'
 ```
 
 ### Constant image
@@ -50,7 +50,7 @@ include VIPS
 im = Image.black 1, 1, 1
 im = im.lin [0, 0, 0], [0, 0, 255]
 im = im.embed :extend, 0, 0, 400, 400
-im.write 'constant_blue.jpg'
+im.write_to_file 'constant_blue.jpg'
 ```
 
 You can speed this up a slightly. lin() makes a floating-point image (since the parameters can be floats), and jpeg-save is automatically casting this back down to 8 bits before writing. If you cast to 8 bits yourself before expanding the image you can avoid a lot of upcasting and downcasting. 
@@ -59,7 +59,7 @@ You can speed this up a slightly. lin() makes a floating-point image (since the 
 im = Image.black 1, 1, 1
 im = im.lin([0, 0, 0], [0, 0, 255]).clip2fmt(:UCHAR)
 im = im.embed :extend, 0, 0, 400, 400
-im.write 'constant_blue.jpg'
+im.write_to_file 'constant_blue.jpg'
 ```
 
 ### Gamma
@@ -96,7 +96,7 @@ gamma = 0.8
 lut = lut.pow(gamma).lin(255 / 255 ** gamma, 0).clip2fmt(:UCHAR)
 im = im.maplut lut 
 
-im.write 'output.jpg' 
+im.write_to_file 'output.jpg' 
 ```
 
 ### Daltonize
@@ -185,7 +185,7 @@ if alpha
     im = im.bandjoin(alpha.clip2fmt(im.band_fmt))
 end
 
-im.write(ARGV[1])
+im.write_to_file(ARGV[1])
 ```
 
 ### Watermarking
@@ -231,5 +231,5 @@ background = background.embed(:extend, 0, 0, im.x_size(), im.y_size())
 # blend the background into the image with the stencil
 im = stencil.blend(background, im)
 
-im.write(ARGV[1])
+im.write_to_file(ARGV[1])
 ```
