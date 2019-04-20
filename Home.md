@@ -4,4 +4,6 @@
 
 [Basic concepts](https://github.com/jcupitt/ruby-vips/wiki/Basic-concepts)
 
+[Ruby Libvips Lambda Layer](https://github.com/customink/ruby-vips-lambda)
+
 [TODO](https://github.com/jcupitt/ruby-vips/wiki/TODO)
