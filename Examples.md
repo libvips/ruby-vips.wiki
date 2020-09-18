@@ -148,3 +148,15 @@ end
 im.write_to_file ARGV[1] 
 ```
 
+### Creating image of a specific colour
+
+Create a new image with specific pixel values (  from [Stackoverflow](https://stackoverflow.com/questions/61128822/how-to-efficiently-create-a-solid-colored-background-image-with-ruby-vips) ):
+
+```ruby
+value = [ 50, 100, 150 ] # RBG Values
+pixel = (Vips::Image.black(1, 1) + value).cast(:uint)
+image = pixel.embed 0, 0, 1200, 630, extend: :copy
+```
+
+
+
