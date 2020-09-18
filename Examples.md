@@ -158,5 +158,16 @@ pixel = (Vips::Image.black(1, 1) + value).cast(:uint)
 image = pixel.embed 0, 0, 1200, 630, extend: :copy
 ```
 
+### Create a composite image
+
+Create a composite image from two other images:
+
+```ruby
+background  = Vips::Image.new_from_file 'background.jpg'
+photo = Vips::Image.new_from_file('600.jpeg') )
+
+out = back.composite photo, "over", x: 100, y: 100
+out.jpegsave('out.jpg')
+```
 
 
